@@ -1,0 +1,52 @@
+.sidebar {
+  width: 220px;
+  background: #111827;
+  color: #fff;
+  min-height: 100vh;
+  padding-top: 10px;
+  transition: width 0.3s;
+}
+
+.sidebar.collapsed {
+  width: 70px;
+}
+
+.toggle {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+li:hover {
+  background: #1f2937;
+}
+
+.icon {
+  font-size: 18px;
+  width: 30px;
+}
+
+.text {
+  margin-left: 10px;
+}
+
+.sidebar.collapsed .text {
+  display: none;
+}

@@ -1,0 +1,16 @@
+<header class="navbar">
+  <input type="text" placeholder="Search" />
+
+  <div class="right">
+    <span class="bell">🔔</span>
+
+    <div class="user" (click)="toggleDropdown()">
+      Admin ⌄
+
+      <ul class="dropdown" *ngIf="showDropdown">
+        <li>Profile</li>
+        <li>logout</li>
+      </ul>
+    </div>
+  </div>
+</header>

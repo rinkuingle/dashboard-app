@@ -1,0 +1,72 @@
+<!-- SUMMARY STATS -->
+<div class="stats-container">
+  <div class="stat-card">
+    <h4>Total Employees</h4>
+    <p>120</p>
+  </div>
+
+  <div class="stat-card">
+    <h4>Office</h4>
+    <p>95</p>
+  </div>
+
+  <div class="stat-card">
+    <h4>WFH</h4>
+    <p>23</p>
+  </div>
+
+  <div class="stat-card">
+    <h4>On Leave</h4>
+    <p>2</p>
+  </div>
+</div>
+
+<!-- MIDDLE SECTION -->
+<div class="middle-section">
+
+  <!-- RECENT ACTIVITY -->
+  <div class="activity">
+    <h3>Recent Activity</h3>
+    <ul>
+      <li>John checked in (Office)</li>
+      <li>Priya started WFH</li>
+      <li>Rahul applied for leave</li>
+      <li>Anita completed task</li>
+    </ul>
+  </div>
+
+  <!-- PERFORMANCE CHART -->
+  <div class="chart-wrapper">
+    <div class="chart-container">
+      <h3>Employee Work Mode</h3>
+      <canvas id="workModeChart"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<!-- EMPLOYEE TABLE -->
+<div class="table-container">
+  <h3>Employee List</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let emp of employees">
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.role }}</td>
+        <td>
+          <span class="status" [ngClass]="emp.status.toLowerCase()">
+            {{ emp.status }}
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

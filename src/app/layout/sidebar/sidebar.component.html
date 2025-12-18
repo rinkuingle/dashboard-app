@@ -1,0 +1,47 @@
+<nav class="sidebar" [class.collapsed]="collapsed">
+  
+
+  <button class="toggle" (click)="toggle()">
+  <i
+    class="fa-solid"
+    [class.fa-angle-left]="!collapsed"
+    [class.fa-angle-right]="collapsed"
+  ></i>
+</button>
+
+
+  <ul>
+    <li>
+      <i class="icon">🏠</i>
+      <span class="text">Dashboard</span>
+    </li>
+
+    <li>
+      <i class="icon">👥</i>
+      <span class="text">Employees</span>
+    </li>
+
+    <li>
+      <i class="icon">📊</i>
+      <span class="text">Reports</span>
+    </li>
+
+    <li>
+      <i class="icon">📁</i>
+      <span class="text">Projects</span>
+    </li>
+
+    <li>
+      <i class="icon">⏰</i>
+      <span class="text">Attendance</span>
+    </li>
+
+    <li>
+      <i class="icon">⚙️</i>
+      <span class="text">Settings</span>
+    </li>
+  </ul>
+</nav>
+
+
+
