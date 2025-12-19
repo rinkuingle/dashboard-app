@@ -1,5 +1,5 @@
 .sidebar {
-  width: 220px;
+  
   background: #111827;
   color: #fff;
   min-height: 100vh;
@@ -49,4 +49,11 @@ li:hover {
 
 .sidebar.collapsed .text {
   display: none;
+}
+
+
+li.active {
+  background: rgba(79,70,229,0.15);
+  color: #4f46e5;
+  font-weight: 600;
 }

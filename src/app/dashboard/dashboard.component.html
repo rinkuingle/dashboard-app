@@ -1,72 +1,160 @@
-<!-- SUMMARY STATS -->
-<div class="stats-container">
-  <div class="stat-card">
-    <h4>Total Employees</h4>
-    <p>120</p>
+<!-- ================= DASHBOARD WRAPPER ================= -->
+<div class="dashboard">
+
+  <!-- ===== SUMMARY STATS ===== -->
+ <div class="stats-container">
+
+  <div class="stat-card primary">
+    <div class="stat-icon">👥</div>
+    <div class="stat-info">
+      <h4>Total Employees</h4>
+      <p>120</p>
+    </div>
   </div>
 
-  <div class="stat-card">
-    <h4>Office</h4>
-    <p>95</p>
+  <div class="stat-card success">
+    <div class="stat-icon">🏢</div>
+    <div class="stat-info">
+      <h4>Office</h4>
+      <p>95</p>
+    </div>
   </div>
 
-  <div class="stat-card">
-    <h4>WFH</h4>
-    <p>23</p>
+  <div class="stat-card info">
+    <div class="stat-icon">🏠</div>
+    <div class="stat-info">
+      <h4>WFH</h4>
+      <p>23</p>
+    </div>
   </div>
 
-  <div class="stat-card">
-    <h4>On Leave</h4>
-    <p>2</p>
-  </div>
-</div>
-
-<!-- MIDDLE SECTION -->
-<div class="middle-section">
-
-  <!-- RECENT ACTIVITY -->
-  <div class="activity">
-    <h3>Recent Activity</h3>
-    <ul>
-      <li>John checked in (Office)</li>
-      <li>Priya started WFH</li>
-      <li>Rahul applied for leave</li>
-      <li>Anita completed task</li>
-    </ul>
-  </div>
-
-  <!-- PERFORMANCE CHART -->
-  <div class="chart-wrapper">
-    <div class="chart-container">
-      <h3>Employee Work Mode</h3>
-      <canvas id="workModeChart"></canvas>
+  <div class="stat-card warning">
+    <div class="stat-icon">🌴</div>
+    <div class="stat-info">
+      <h4>On Leave</h4>
+      <p>2</p>
     </div>
   </div>
 
 </div>
 
-<!-- EMPLOYEE TABLE -->
-<div class="table-container">
-  <h3>Employee List</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Role</th>
-        <th>Status</th>
-      </tr>
-    </thead>
 
-    <tbody>
-      <tr *ngFor="let emp of employees">
-        <td>{{ emp.name }}</td>
-        <td>{{ emp.role }}</td>
-        <td>
-          <span class="status" [ngClass]="emp.status.toLowerCase()">
-            {{ emp.status }}
-          </span>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <!-- ===== MIDDLE SECTION ===== -->
+  <div class="middle-section">
+
+    <!-- Recent Activity -->
+    <div class="activity-card">
+      
+      <h3>Recent Activity</h3>
+
+      <ul class="activity-list">
+        <li>
+          <div class="icon office">🏢</div>
+          <div>
+            <p><strong>Raju</strong> checked in <span class="tag office">Office</span></p>
+            <span class="time">5 mins ago</span>
+          </div>
+        </li>
+
+        <li>
+          <div class="icon wfh">🏠</div>
+          <div>
+            <p><strong>Ajay</strong> started <span class="tag wfh">WFH</span></p>
+            <span class="time">15 mins ago</span>
+          </div>
+        </li>
+
+        <li>
+          <div class="icon leave">🌴</div>
+          <div>
+            <p><strong>Akshaya</strong> applied for <span class="tag leave">Leave</span></p>
+            <span class="time">1 hour ago</span>
+          </div>
+        </li>
+
+        <li>
+          <div class="icon task">✅</div>
+          <div>
+            <p><strong>Muffin</strong> completed a task</p>
+            <span class="time">Today</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="middle-section">
+    <!-- Attendance / Performance Chart -->
+     <div class="activity-card">
+    
+      </div>
+      <!-- RIGHT: CHART -->
+  <div class="chart-card">
+    <h3>Employee Work Mode</h3>
+
+    <div class="chart-wrapper">
+      <canvas id="workModeChart"></canvas>
+    </div>
+  </div>
+  
+</div>
+
+</div>
+
+
+
+  <!-- ===== EMPLOYEE TABLE ===== -->
+  <div class="table-container">
+    <div class="table-header">
+      <h3>Employee Overview</h3>
+      <button class="add-btn">+ Add Employee</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Department</th>
+          <th>Work Mode</th>
+          <th>Attendance</th>
+          <th>Last Check-in</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td class="emp">
+            <img src="https://i.pravatar.cc/40?img=1">
+            Raju S.
+          </td>
+          <td>Engineering</td>
+          <td><span class="badge office">Office</span></td>
+          <td>
+            <div class="progress"><span style="width:85%"></span></div>
+          </td>
+          <td>09:30 AM</td>
+          <td><span class="status active">Active</span></td>
+          <td class="actions">✏️ 🗑️</td>
+        </tr>
+
+        <tr>
+          <td class="emp">
+            <img src="https://i.pravatar.cc/40?img=2">
+            Akshaya R.
+          </td>
+          <td>HR</td>
+          <td><span class="badge wfh">WFH</span></td>
+          <td>
+            <div class="progress blue"><span style="width:72%"></span></div>
+          </td>
+          <td>10:10 AM</td>
+          <td><span class="status pending">On Leave</span></td>
+          <td class="actions">✏️ 🗑️</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+
 </div>

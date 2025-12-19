@@ -1,65 +1,124 @@
 .navbar {
-  display: flex;
-  justify-content: space-between;
-  padding: 10px 20px;
-  background: #ffffff;
-  border-bottom: 1px solid #ddd;
-}
-
-.navbar input {
-  width: 200px;
-  padding: 5px;
-}
-
-.right span {
-  margin-right: 15px;
-  cursor: pointer;
-}
-
-
-
-.navbar {
   height: 60px;
   background: #ffffff;
+  padding: 0 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 20px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
 }
 
+/* Search */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #f1f5f9;
+  padding: 8px 12px;
+  border-radius: 10px;
+  width: 260px;
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  margin-left: 8px;
+  width: 100%;
+}
+
+/* Right section */
 .right {
   display: flex;
   align-items: center;
   gap: 20px;
 }
 
-.user {
+/* Notification */
+.notification {
   position: relative;
+  font-size: 20px;
   cursor: pointer;
-  font-weight: 500;
+  padding: 6px;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+
+.notification:hover {
+  background: #f1f5f9;
+}
+
+.notification .badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 10px;
+  padding: 2px 5px;
+  border-radius: 999px;
+}
+
+/* User menu */
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 10px;
+  transition: background 0.3s;
+  position: relative;
+}
+
+.user-menu:hover {
+  background: #f1f5f9;
+}
+
+.user-menu img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.arrow {
+  font-size: 12px;
 }
 
 /* Dropdown */
 .dropdown {
   position: absolute;
-  top: 100%;
+  top: 110%;
   right: 0;
-  background: #ffffff;
-  list-style: none;
-  margin: 8px 0 0;
-  padding: 0;
-  width: 140px;
-  border-radius: 6px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-  z-index: 200;
+  background: #fff;
+  width: 160px;
+  border-radius: 12px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+  padding: 8px 0;
+  animation: fadeIn 0.2s ease;
 }
 
 .dropdown li {
-  padding: 10px;
+  padding: 10px 14px;
   cursor: pointer;
+  transition: background 0.2s;
 }
 
 .dropdown li:hover {
-  background: #f3f4f6;
+  background: #f1f5f9;
+}
+
+.divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 6px 0;
+}
+
+.logout {
+  color: #ef4444;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
 }

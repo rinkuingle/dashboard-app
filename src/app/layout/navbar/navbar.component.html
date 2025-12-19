@@ -1,15 +1,28 @@
 <header class="navbar">
-  <input type="text" placeholder="Search" />
+  <!-- Search -->
+  <div class="search-box">
+    🔍
+    <input type="text" placeholder="Search..." />
+  </div>
 
   <div class="right">
-    <span class="bell">🔔</span>
+    <!-- Notification -->
+    <div class="notification">
+      🔔
+      <span class="badge">3</span>
+    </div>
 
-    <div class="user" (click)="toggleDropdown()">
-      Admin ⌄
+    <!-- User Dropdown -->
+    <div class="user-menu" #userMenu (click)="toggleDropdown($event)">
+  <img src="https://i.pravatar.cc/32" />
+      <span class="name">Admin</span>
+      <span class="arrow">⌄</span>
 
       <ul class="dropdown" *ngIf="showDropdown">
-        <li>Profile</li>
-        <li>logout</li>
+        <li>👤 Profile</li>
+        <li>⚙️ Settings</li>
+        <li class="divider"></li>
+        <li class="logout">🚪 Logout</li>
       </ul>
     </div>
   </div>

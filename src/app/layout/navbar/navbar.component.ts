@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'app-navbar',
@@ -6,9 +6,21 @@ import { Component } from '@angular/core';
   styleUrls: ['./navbar.component.css']
 })
 export class NavbarComponent {
+
   showDropdown = false;
 
-  toggleDropdown() {
+  @ViewChild('userMenu') userMenu!: ElementRef;
+
+  toggleDropdown(event: Event) {
+    event.stopPropagation(); // Prevent immediate close
     this.showDropdown = !this.showDropdown;
+  }
+
+  // Listen for outside clicks
+  @HostListener('document:click', ['$event'])
+  clickOutside(event: Event) {
+    if (this.showDropdown && !this.userMenu.nativeElement.contains(event.target)) {
+      this.showDropdown = false;
+    }
   }
 }
